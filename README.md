@@ -1,2 +1,2 @@
 # dimart
-Págiina web Dimart
+Página web Dimart
