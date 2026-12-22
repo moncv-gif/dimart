@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIMART — Desarrollo Inmobiliario &amp; Construcción</title>
+  <meta name="description" content="DIMART: desarrollo inmobiliario y construcción. Compra, venta y renta de inmuebles, edificación, diseño, supervisión de obra y asesoría jurídica en un solo lugar.">
+  <meta name="theme-color" content="#0C0E11">
+
+  <!-- Tailwind CDN + configuración del tema (separada) -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Three.js (diorama 3D) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+  <noscript>
+    <style>
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .hero-animate { opacity: 1 !important; transform: none !important; animation: none !important; }
+    </style>
+  </noscript>
+</head>
+<body class="bg-brand-obsidian text-dark-on-surface font-body antialiased selection:bg-brand-dark-orange selection:text-light-on-primary">
+
+  <!-- HERO / INICIO -->
+  <header id="inicio" class="relative overflow-hidden bg-dark-surface-container-lowest min-h-[640px] md:min-h-[760px] flex flex-col justify-between">
+    <!-- Imagen de fondo arquitectónica + velos oscuros -->
+    <img src="assets/images/mansion1.jpg" alt="Mansión de lujo desarrollada por DIMART" class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-r from-brand-obsidian/95 via-brand-obsidian/70 to-brand-obsidian/20"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-brand-obsidian/90 via-transparent to-brand-obsidian/65"></div>
+
+    <!-- Barra de navegación superior -->
+    <div class="relative z-20 w-full">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg pt-gutter-lg">
+        <nav aria-label="Navegación principal" class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <a href="#inicio" class="inline-flex items-center gap-gutter-sm group">
+            <img src="assets/images/logo-dimart.png" alt="Logotipo DIMART" class="h-14 md:h-20 w-auto object-contain shrink-0">
+            <span class="font-display text-headline-sm text-light-on-primary tracking-tight">DIMART</span>
+          </a>
+
+          <div class="hidden lg:flex items-center gap-gutter-lg px-gutter-lg py-2 rounded-full bg-brand-obsidian/75 border border-dark-outline-variant">
+            <a href="#inicio" class="font-label text-label-lg text-dark-on-surface hover:text-dark-primary transition-colors duration-state-change">Inicio</a>
+            <a href="#servicios" class="font-label text-label-lg text-dark-on-surface hover:text-dark-primary transition-colors duration-state-change">Servicios</a>
+            <a href="#nosotros" class="font-label text-label-lg text-dark-on-surface hover:text-dark-primary transition-colors duration-state-change">Nosotros</a>
+            <a href="#contacto" class="font-label text-label-lg text-dark-on-surface hover:text-dark-primary transition-colors duration-state-change">Contacto</a>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <a href="#contacto" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-brand-deep-orange text-light-on-primary hover:bg-brand-dark-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Cotizar proyecto</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <!-- Botón menú móvil -->
+            <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-brand-obsidian/75 text-light-on-primary border border-dark-outline-variant hover:bg-brand-deep-orange transition-colors duration-state-change">
+              <span id="mobile-menu-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+            </button>
+          </div>
+        </nav>
+
+        <!-- Menú móvil -->
+        <div id="mobile-nav" class="mobile-nav lg:hidden mt-gutter-md flex-col gap-gutter-sm p-gutter-md rounded-lg bg-brand-obsidian/95 border border-dark-outline-variant backdrop-blur-sm">
+          <a href="#inicio" class="font-label text-label-lg text-dark-on-surface hover:text-dark-primary transition-colors duration-state-change py-2">Inicio</a>
+          <a href="#servicios" class="font-label text-label-lg text-dark-on-surface hover:text-dark-primary transition-colors duration-state-change py-2">Servicios</a>
+          <a href="#nosotros" class="font-label text-label-lg text-dark-on-surface hover:text-dark-primary transition-colors duration-state-change py-2">Nosotros</a>
+          <a href="#contacto" class="font-label text-label-lg text-dark-on-surface hover:text-dark-primary transition-colors duration-state-change py-2">Contacto</a>
+          <a href="#contacto" class="sm:hidden mt-gutter-sm inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-brand-deep-orange text-light-on-primary hover:bg-brand-dark-orange transition-colors duration-state-change">
+            <span class="font-label text-label-lg">Cotizar proyecto</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Titular principal del Hero -->
+    <div class="relative z-10 w-full">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl">
+        <div class="max-w-3xl flex flex-col gap-gutter-md">
+          <span class="hero-animate delay-1 font-label text-label-sm text-dark-primary uppercase tracking-widest">Desarrollo Inmobiliario &amp; Construcción</span>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="hero-animate delay-2 font-display text-display-lg-mobile lg:text-display-lg text-light-on-primary text-balance">
+            Soluciones integrales para desarrollar, construir y proteger tu patrimonio.
+          </h1>
+          <p class="hero-animate delay-3 font-body text-body-lg text-dark-on-surface max-w-2xl text-pretty">
+            Somos tu aliado en bienes raíces, edificación, diseño arquitectónico, supervisión de obra y gestoría jurídica. Acompañamos cada proyecto con visión técnica, orden y confianza.
+          </p>
+
+          <div class="hero-animate delay-4 flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+            <a href="#contacto" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-brand-deep-orange text-light-on-primary hover:bg-brand-dark-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg">Cotizar proyecto</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="https://wa.me/5210000000000?text=Hola%2C%20me%20gustar%C3%ADa%20cotizar%20un%20proyecto%20con%20DIMART." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-dark-surface-container-high/80 text-light-on-primary border border-dark-outline-variant hover:bg-dark-surface-container-highest transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg">Hablar por WhatsApp</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            </a>
+          </div>
+
+          <div class="hero-animate delay-4 flex flex-wrap items-center gap-gutter-sm pt-gutter-sm">
+            <span class="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-brand-obsidian/55 border border-dark-outline-variant/70 font-label text-label-sm text-dark-on-surface">
+              <span class="material-symbols-outlined text-label-lg text-dark-primary" aria-hidden="true">verified</span>
+              Acompañamiento integral
+            </span>
+            <span class="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-brand-obsidian/55 border border-dark-outline-variant/70 font-label text-label-sm text-dark-on-surface">
+              <span class="material-symbols-outlined text-label-lg text-dark-primary" aria-hidden="true">shield</span>
+              Respaldo legal y técnico
+            </span>
+            <span class="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-brand-obsidian/55 border border-dark-outline-variant/70 font-label text-label-sm text-dark-on-surface">
+              <span class="material-symbols-outlined text-label-lg text-dark-primary" aria-hidden="true">task_alt</span>
+              Enfoque en cumplimiento
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Marca de agua arquitectónica sutil -->
+    <div aria-hidden="true" class="pointer-events-none select-none relative z-0 w-full hidden md:block">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg -mb-4">
+        <span class="hero-watermark font-display font-bold text-[120px] leading-none tracking-tighter text-light-on-primary/10">DIMART</span>
+      </div>
+    </div>
+
+    <!-- Fila inferior del Hero -->
+    <div class="hero-animate delay-4 relative z-20 w-full">
+      <div class="max-w-[1280px] mx-auto flex flex-wrap items-end justify-between gap-gutter-md">
+        <div class="bg-brand-obsidian rounded-tr-lg pt-3 pr-5 pb-2 pl-gutter-md lg:pl-gutter-lg flex items-center gap-gutter-sm border-t border-r border-dark-outline-variant">
+          <a href="#servicios" aria-label="Ver servicios" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container-high text-dark-on-surface hover:bg-brand-deep-orange hover:text-light-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+          </a>
+          <a href="mailto:contacto@dimart.mx" aria-label="Correo electrónico" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container-high text-dark-on-surface hover:bg-brand-deep-orange hover:text-light-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+          </a>
+          <a href="https://wa.me/5210000000000?text=Hola%2C%20me%20gustar%C3%ADa%20cotizar%20un%20proyecto%20con%20DIMART." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container-high text-dark-on-surface hover:bg-brand-deep-orange hover:text-light-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+          </a>
+        </div>
+
+        <div class="p-gutter-md lg:p-gutter-lg">
+          <a href="#servicios" class="rounded-md bg-brand-obsidian/90 border border-dark-outline-variant p-gutter-sm pr-gutter-md flex items-center gap-gutter-md hover:border-brand-dark-orange transition-colors duration-state-change ease-state-change">
+            <img src="assets/images/construccion1.jpg" alt="Proyecto de construcción DIMART" class="w-16 h-16 rounded-sm object-cover shrink-0" loading="lazy">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <span class="font-label text-label-sm text-dark-primary">01 / PORTAFOLIO</span>
+              <h2 class="font-title text-title-md text-dark-on-surface">5 Pilares DIMART</h2>
+              <span class="inline-flex items-center gap-1 font-label text-label-lg text-dark-on-surface-variant">
+                Ver servicios
+                <span class="material-symbols-outlined text-label-lg text-dark-primary" aria-hidden="true">arrow_forward</span>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- SERVICIOS -->
+  <section id="servicios" class="w-full px-gutter-md lg:px-gutter-lg py-section">
+    <div class="max-w-[1280px] mx-auto flex flex-col gap-gutter-xl">
+      <div class="reveal flex flex-wrap items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs max-w-3xl">
+          <span class="font-label text-label-sm text-dark-primary">/Nuestros servicios</span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface text-balance">Soluciones para desarrollar tu patrimonio y tu proyecto</h2>
+          <p class="font-body text-body-md text-dark-on-surface-variant max-w-2xl text-pretty">
+            Asesoría profesional y acompañamiento integral en bienes raíces, construcción, diseño, supervisión y gestoría. Cinco áreas especializadas para cubrir cada etapa con claridad y cumplimiento.
+          </p>
+        </div>
+        <a href="#contacto" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-dark-primary hover:text-dark-on-surface transition-colors duration-state-change">
+          <span>Solicitar asesoría</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- 1. Servicios inmobiliarios -->
+        <article class="reveal card-lift rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:border-brand-dark-orange">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-brand-deep-orange text-light-on-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">real_estate_agent</span>
+              </span>
+              <span class="font-label text-label-sm text-dark-primary tabular-nums">01</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-sm text-dark-on-surface">Servicios inmobiliarios</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Acompañamiento profesional para tomar decisiones seguras en compra, venta, renta y administración.</p>
+            </div>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-dark-on-surface-variant">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5" aria-hidden="true">check_small</span>
+                <span>Compra, venta y renta de inmuebles.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5" aria-hidden="true">check_small</span>
+                <span>Administración de inmuebles.</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 2. Construcción y edificación -->
+        <article class="reveal card-lift rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:border-brand-dark-orange">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-brand-deep-orange text-light-on-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+              </span>
+              <span class="font-label text-label-sm text-dark-primary tabular-nums">02</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-sm text-dark-on-surface">Construcción y edificación</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Ejecución de obra con planeación, calidad constructiva y enfoque en resultados duraderos.</p>
+            </div>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-dark-on-surface-variant">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5" aria-hidden="true">check_small</span>
+                <span>Construcción de casas y edificios.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5" aria-hidden="true">check_small</span>
+                <span>Desarrollos habitacionales.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5" aria-hidden="true">check_small</span>
+                <span>Fraccionamientos y condominios.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5" aria-hidden="true">check_small</span>
+                <span>Locales y centros comerciales.</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 3. Diseño y remodelación -->
+        <article class="reveal card-lift rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:border-brand-dark-orange">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-brand-deep-orange text-light-on-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">architecture</span>
+              </span>
+              <span class="font-label text-label-sm text-dark-primary tabular-nums">03</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-sm text-dark-on-surface">Diseño y remodelación</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Proyectos funcionales y estéticos que transforman espacios y elevan su valor.</p>
+            </div>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-dark-on-surface-variant">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5" aria-hidden="true">check_small</span>
+                <span>Diseño de proyectos de construcción.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5" aria-hidden="true">check_small</span>
+                <span>Remodelación de inmuebles.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5" aria-hidden="true">check_small</span>
+                <span>Decoración de espacios.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5" aria-hidden="true">check_small</span>
+                <span>Venta de diseños de construcción.</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 4. Supervisión y administración de obras -->
+        <article class="reveal card-lift rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:border-brand-dark-orange">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-brand-deep-orange text-light-on-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">engineering</span>
+              </span>
+              <span class="font-label text-label-sm text-dark-primary tabular-nums">04</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-sm text-dark-on-surface">Supervisión y administración de obras</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Control técnico y administrativo para que tu obra avance con orden, calidad y eficiencia.</p>
+            </div>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-dark-on-surface-variant">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5" aria-hidden="true">check_small</span>
+                <span>Supervisión de proyectos.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5" aria-hidden="true">check_small</span>
+                <span>Administración de construcciones.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5" aria-hidden="true">check_small</span>
+                <span>Planeación de proyectos inmobiliarios.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5" aria-hidden="true">check_small</span>
+                <span>Gestión de personal y servicios relacionados.</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 5. Asesoría y gestoría -->
+        <article class="reveal card-lift rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:border-brand-dark-orange md:col-span-2 lg:col-span-2">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-brand-deep-orange text-light-on-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">gavel</span>
+              </span>
+              <span class="font-label text-label-sm text-dark-primary tabular-nums">05</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs max-w-2xl">
+              <h3 class="font-headline text-headline-sm text-dark-on-surface">Asesoría y gestoría</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Respaldo jurídico y gestión documental para operar con seguridad y cumplimiento normativo.</p>
+            </div>
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm font-body text-body-md text-dark-on-surface-variant">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5" aria-hidden="true">check_small</span>
+                <span>Asesoría jurídica inmobiliaria.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5" aria-hidden="true">check_small</span>
+                <span>Tramitación de permisos y licencias.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5" aria-hidden="true">check_small</span>
+                <span>Gestoría ante dependencias gubernamentales.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5" aria-hidden="true">check_small</span>
+                <span>Investigación de propiedades y arrendamientos.</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section id="nosotros" class="w-full px-gutter-md lg:px-gutter-lg py-section bg-dark-surface-container-low/40 border-y border-dark-outline-variant/40">
+    <div class="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+      <div class="reveal lg:col-span-7 rounded-xl bg-dark-surface-container border border-dark-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col justify-center gap-gutter-md">
+        <span class="font-label text-label-sm text-dark-primary">/Sobre nosotros</span>
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface text-balance">
+          Tu aliado estratégico en desarrollo inmobiliario, construcción y gestión legal.
+        </h2>
+        <p class="font-body text-body-lg text-dark-on-surface-variant max-w-2xl text-pretty">
+          <strong class="text-dark-on-surface font-semibold">DIMART</strong> es una firma enfocada en materializar proyectos habitacionales, comerciales y de inversión con una visión integral: asesoría inmobiliaria, ejecución constructiva, diseño, supervisión y respaldo jurídico.
+        </p>
+        <p class="font-body text-body-md text-dark-on-surface-variant max-w-2xl text-pretty">
+          Trabajamos con orden, precisión técnica y acompañamiento cercano para que cada etapa de tu proyecto avance con claridad, cumplimiento y resultados sólidos.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm">
+          <div class="flex gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5" aria-hidden="true">handshake</span>
+            <div>
+              <h3 class="font-title text-title-md text-dark-on-surface">Compromiso</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Atención profesional y cercana en cada proyecto.</p>
+            </div>
+          </div>
+          <div class="flex gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5" aria-hidden="true">architecture</span>
+            <div>
+              <h3 class="font-title text-title-md text-dark-on-surface">Precisión técnica</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Planeación y ejecución con estándares de calidad.</p>
+            </div>
+          </div>
+          <div class="flex gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+            <div>
+              <h3 class="font-title text-title-md text-dark-on-surface">Respaldo legal</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Seguridad y cumplimiento en cada gestión.</p>
+            </div>
+          </div>
+          <div class="flex gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-dark-primary shrink-0 mt-0.5" aria-hidden="true">bolt</span>
+            <div>
+              <h3 class="font-title text-title-md text-dark-on-surface">Eficiencia</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant">Procesos claros, ordenados y oportunos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal lg:col-span-5 rounded-xl overflow-hidden border border-dark-outline-variant bg-dark-surface-container-lowest min-h-[480px] relative" id="office-diorama">
+        <canvas id="office-canvas" class="office-canvas" aria-label="Diorama 3D de sala de juntas DIMART" role="img"></canvas>
+
+        <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-brand-obsidian/35 via-transparent to-transparent"></div>
+
+        <!-- Controles del diorama -->
+        <div class="absolute top-gutter-md left-gutter-md right-gutter-md z-10 flex flex-wrap items-start justify-between gap-2 pointer-events-none">
+          <div class="pointer-events-auto inline-flex items-center gap-2 px-3 py-2 rounded-full bg-brand-obsidian/70 border border-dark-outline-variant/70 backdrop-blur-sm">
+            <span class="h-2 w-2 rounded-full bg-dark-primary shadow-sm"></span>
+            <span class="font-label text-label-sm text-dark-on-surface">Sala de juntas</span>
+          </div>
+
+          <div class="pointer-events-auto flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-brand-obsidian/70 border border-dark-outline-variant/70 backdrop-blur-sm">
+            <button id="btn-reset" type="button" class="diorama-btn" title="Restablecer cámara">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+              <span>Reset</span>
+            </button>
+            <button id="btn-spotlights" type="button" class="diorama-btn is-active" title="Alternar focos">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lightbulb</span>
+              <span id="spotlights-label">Focos</span>
+            </button>
+            <button id="btn-lighting" type="button" class="diorama-btn" title="Cambiar iluminación">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">wb_sunny</span>
+              <span id="lighting-label">Día</span>
+            </button>
+            <button id="btn-wireframe" type="button" class="diorama-btn" title="Wireframe">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">deployed_code</span>
+              <span id="wireframe-label">Wire</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="absolute bottom-0 left-0 right-0 p-gutter-lg pointer-events-none">
+          <p class="font-label text-label-sm text-dark-primary uppercase tracking-widest">DIMART</p>
+          <p class="font-headline text-headline-sm text-light-on-primary max-w-sm">Construimos valor desde el primer trazo hasta la entrega.</p>
+          <p class="font-body text-label-sm text-dark-on-surface-variant mt-2">Arrastra para rotar · Rueda para zoom</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANNER CTA -->
+  <section class="w-full px-gutter-md lg:px-gutter-lg py-section">
+    <div class="max-w-[1280px] mx-auto">
+      <div class="reveal rounded-xl bg-brand-deep-orange text-light-on-primary p-gutter-lg lg:p-gutter-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <span class="font-label text-label-sm text-light-on-primary-container uppercase tracking-widest">Aliado estratégico</span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-primary text-balance">
+            Nosotros nos encargamos de la gestión. Tú concéntrate en hacer crecer tu proyecto.
+          </h2>
+          <p class="font-body text-body-md text-light-on-primary-container text-pretty">
+            Permítenos acompañarte con soluciones inmobiliarias, constructivas y legales diseñadas para tu necesidad.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <a href="#contacto" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-brand-obsidian text-light-on-primary hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span class="font-label text-label-lg">Agendar asesoría</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CONTACTO -->
+  <section id="contacto" class="w-full px-gutter-md lg:px-gutter-lg py-section bg-dark-surface-container-low/30 border-t border-dark-outline-variant/40">
+    <div class="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+      <div class="reveal lg:col-span-5 rounded-xl bg-dark-surface-container border border-dark-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-dark-primary">/Contacto</span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface text-balance">Hablemos de tu proyecto</h2>
+          <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+            Cuéntanos qué necesitas. Estamos listos para ayudarte con una solución a la medida en desarrollo inmobiliario, construcción, diseño, supervisión o gestoría.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high border border-dark-outline-variant shrink-0">
+              <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">mail</span>
+            </span>
+            <div>
+              <p class="font-label text-label-sm text-dark-on-surface-variant">Correo electrónico</p>
+              <a href="mailto:contacto@dimart.mx" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">contacto@dimart.mx</a>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high border border-dark-outline-variant shrink-0">
+              <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">call</span>
+            </span>
+            <div>
+              <p class="font-label text-label-sm text-dark-on-surface-variant">Teléfono / WhatsApp</p>
+              <a href="https://wa.me/5210000000000?text=Hola%2C%20me%20gustar%C3%ADa%20cotizar%20un%20proyecto%20con%20DIMART." target="_blank" rel="noopener noreferrer" class="font-body text-body-md text-dark-on-surface hover:text-dark-primary transition-colors">+52 (por definir)</a>
+              <p class="font-body text-label-sm text-dark-on-surface-variant mt-1">* Número pendiente por confirmar.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high border border-dark-outline-variant shrink-0">
+              <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">schedule</span>
+            </span>
+            <div>
+              <p class="font-label text-label-sm text-dark-on-surface-variant">Horario</p>
+              <p class="font-body text-body-md text-dark-on-surface">Lunes a viernes · (por definir)</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high border border-dark-outline-variant shrink-0">
+              <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">location_on</span>
+            </span>
+            <div>
+              <p class="font-label text-label-sm text-dark-on-surface-variant">Ubicación</p>
+              <p class="font-body text-body-md text-dark-on-surface">Por definir</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://wa.me/5210000000000?text=Hola%2C%20me%20gustar%C3%ADa%20cotizar%20un%20proyecto%20con%20DIMART." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-[#25D366] text-[#0C0E11] hover:brightness-110 transition-all duration-state-change font-label text-label-lg mt-auto w-full sm:w-auto">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="w-5 h-5 fill-current"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.4 0 .02 5.38.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.15-1.6A11.95 11.95 0 0 0 12.01 24h.01C18.63 24 24 18.62 24 12c0-3.2-1.25-6.21-3.48-8.52ZM12.02 21.82h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.65.95.97-3.56-.24-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.46 4.45-9.9 9.92-9.9 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.45 9.83-9.96 9.83Zm5.44-7.37c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+          <span>Escribir por WhatsApp</span>
+        </a>
+      </div>
+
+      <div class="reveal lg:col-span-7 rounded-xl bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg lg:p-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm mb-gutter-lg">
+          <h3 class="font-headline text-headline-md text-dark-on-surface">Solicita información</h3>
+          <p class="font-body text-body-md text-dark-on-surface-variant">Completa el formulario y te contactamos. También puedes escribirnos directo por WhatsApp.</p>
+        </div>
+
+        <form id="contact-form" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-2">
+            <label for="nombre" class="font-label text-label-sm text-dark-on-surface">Nombre *</label>
+            <input id="nombre" name="nombre" type="text" required class="form-field" placeholder="Tu nombre">
+          </div>
+          <div class="flex flex-col gap-2">
+            <label for="correo" class="font-label text-label-sm text-dark-on-surface">Correo *</label>
+            <input id="correo" name="correo" type="email" required class="form-field" placeholder="tu@correo.com">
+          </div>
+          <div class="flex flex-col gap-2">
+            <label for="telefono" class="font-label text-label-sm text-dark-on-surface">Teléfono *</label>
+            <input id="telefono" name="telefono" type="tel" required class="form-field" placeholder="Tu teléfono">
+          </div>
+          <div class="flex flex-col gap-2">
+            <label for="servicio" class="font-label text-label-sm text-dark-on-surface">Servicio de interés *</label>
+            <select id="servicio" name="servicio" required class="form-field">
+              <option value="" selected disabled>Selecciona un servicio</option>
+              <option>Servicios inmobiliarios</option>
+              <option>Construcción y edificación</option>
+              <option>Diseño y remodelación</option>
+              <option>Supervisión y administración de obras</option>
+              <option>Asesoría y gestoría</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-2 md:col-span-2">
+            <label for="mensaje" class="font-label text-label-sm text-dark-on-surface">Mensaje *</label>
+            <textarea id="mensaje" name="mensaje" required class="form-field" placeholder="Cuéntanos sobre tu proyecto o necesidad"></textarea>
+          </div>
+          <div class="md:col-span-2 flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+            <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-brand-deep-orange text-light-on-primary hover:bg-brand-dark-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="font-label text-label-lg">Enviar solicitud</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+            </button>
+            <p class="font-body text-label-sm text-dark-on-surface-variant">Tus datos se usarán únicamente para atender tu solicitud.</p>
+          </div>
+          <p id="form-feedback" class="md:col-span-2 font-body text-body-md text-dark-primary hidden" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="w-full px-gutter-md lg:px-gutter-lg pt-gutter-xl pb-gutter-lg border-t border-dark-outline-variant bg-brand-obsidian">
+    <div class="max-w-[1280px] mx-auto flex flex-col gap-gutter-lg">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="assets/images/logo-dimart.png" alt="Logotipo DIMART" class="h-12 w-auto object-contain shrink-0">
+            <span class="font-display text-headline-sm text-light-on-primary tracking-tight">DIMART</span>
+          </div>
+          <p class="font-body text-body-md text-dark-on-surface-variant max-w-xs">Desarrollo inmobiliario y construcción. Soluciones integrales para tu patrimonio y tu proyecto.</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <p class="font-label text-label-sm text-dark-primary uppercase tracking-widest">Navegación</p>
+          <a href="#inicio" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-primary transition-colors">Inicio</a>
+          <a href="#servicios" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-primary transition-colors">Servicios</a>
+          <a href="#nosotros" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-primary transition-colors">Nosotros</a>
+          <a href="#contacto" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-primary transition-colors">Contacto</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <p class="font-label text-label-sm text-dark-primary uppercase tracking-widest">Servicios</p>
+          <span class="font-body text-body-md text-dark-on-surface-variant">Inmobiliaria</span>
+          <span class="font-body text-body-md text-dark-on-surface-variant">Construcción</span>
+          <span class="font-body text-body-md text-dark-on-surface-variant">Diseño y remodelación</span>
+          <span class="font-body text-body-md text-dark-on-surface-variant">Supervisión de obra</span>
+          <span class="font-body text-body-md text-dark-on-surface-variant">Asesoría y gestoría</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <p class="font-label text-label-sm text-dark-primary uppercase tracking-widest">Contacto</p>
+          <a href="mailto:contacto@dimart.mx" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-primary transition-colors">contacto@dimart.mx</a>
+          <a href="https://wa.me/5210000000000?text=Hola%2C%20me%20gustar%C3%ADa%20cotizar%20un%20proyecto%20con%20DIMART." target="_blank" rel="noopener noreferrer" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-primary transition-colors">WhatsApp: por definir</a>
+          <p class="font-body text-body-md text-dark-on-surface-variant">Horario: por definir</p>
+          <p class="font-body text-body-md text-dark-on-surface-variant">Ubicación: por definir</p>
+        </div>
+      </div>
+
+      <div class="border-t border-dark-outline-variant pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+        <p class="font-label text-label-sm text-dark-on-surface-variant">© 2026 DIMART. Desarrollo Inmobiliario &amp; Construcción. Todos los derechos reservados.</p>
+        <p class="font-label text-label-sm text-dark-on-surface-variant">Aviso de privacidad disponible a solicitud.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante WhatsApp -->
+  <a href="https://wa.me/5210000000000?text=Hola%2C%20me%20gustar%C3%ADa%20cotizar%20un%20proyecto%20con%20DIMART." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.4 0 .02 5.38.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.15-1.6A11.95 11.95 0 0 0 12.01 24h.01C18.63 24 24 18.62 24 12c0-3.2-1.25-6.21-3.48-8.52ZM12.02 21.82h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.65.95.97-3.56-.24-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.46 4.45-9.9 9.92-9.9 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.45 9.83-9.96 9.83Zm5.44-7.37c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+  </a>
+
+  <script src="js/main.js"></script>
+  <script type="module" src="js/office-diorama.js"></script>
+</body>
+</html>
